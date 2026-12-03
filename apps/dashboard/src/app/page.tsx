@@ -74,6 +74,7 @@ export default function VigilDashboard() {
   const [history, setHistory] = useState<GuardResult[]>([]);
   const [rpcUrl, setRpcUrl] = useState("https://api.devnet.solana.com");
   const [connection, setConnection] = useState<Connection | null>(null);
+  const [badFill, setBadFill] = useState(false);
 
   useEffect(() => {
     const conn = new Connection(rpcUrl, "confirmed");
@@ -87,50 +88,54 @@ export default function VigilDashboard() {
 
   const runGuard = async () => {
     if (!connection || !amount) return;
-    
+
     setLoading(true);
     setResult(null);
 
     try {
       const inputAmount = BigInt(Math.floor(parseFloat(amount) * 10 ** inputToken.decimals));
-      
-      // Fetch Coingecko prices
-      const priceUrl = `https://api.coingecko.com/api/v3/simple/price?ids=${inputToken.coingeckoId},${outputToken.coingeckoId}&vs_currencies=usd&precision=8`;
-      const priceRes = await fetch(priceUrl);
-      const priceData = await priceRes.json();
-      
-      const coingeckoPriceA = priceData[inputToken.coingeckoId]?.usd || 0;
-      const coingeckoPriceB = priceData[outputToken.coingeckoId]?.usd || 0;
 
-      // Get Jupiter quote
-      const quoteUrl = `https://quote-api.jup.ag/v6/quote?inputMint=${inputToken.mint}&outputMint=${outputToken.mint}&amount=${inputAmount.toString()}&slippageBps=50`;
-      const quoteRes = await fetch(quoteUrl);
-      const quoteData = await quoteRes.json();
+      // Server-side guard check (Coingecko pro fair value + live DEX pool price).
+      // badFill simulates a hostile quote: 3% worse than the live DEX price.
+      const res = await fetch("/api/guard", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          inputMint: inputToken.mint,
+          outputMint: outputToken.mint,
+          amount: inputAmount.toString(),
+          inputDecimals: inputToken.decimals,
+          outputDecimals: outputToken.decimals,
+          inputCgId: inputToken.coingeckoId,
+          outputCgId: outputToken.coingeckoId,
+          badFill,
+        }),
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || "Guard check failed");
 
-      const dexInputAmount = BigInt(quoteData.inAmount);
-      const dexOutputAmount = BigInt(quoteData.outAmount);
-      const priceImpactPct = quoteData.priceImpactPct || 0;
+      let dexOutputAmount = BigInt(data.dexQuote.outputAmount);
+      if (badFill) dexOutputAmount = (dexOutputAmount * 97n) / 100n; // -3% fill
 
-      // Calculate price gap
-      const coingeckoRate = coingeckoPriceA / coingeckoPriceB;
-      const dexRate = Number(dexOutputAmount) / 10 ** outputToken.decimals / 
-                      (Number(dexInputAmount) / 10 ** inputToken.decimals);
+      const coingeckoRate = data.coingeckoPrice.tokenA / data.coingeckoPrice.tokenB;
+      const dexRate = Number(dexOutputAmount) / 10 ** outputToken.decimals /
+                      (Number(data.dexQuote.inputAmount) / 10 ** inputToken.decimals);
       const priceGapBps = Math.round(Math.abs((dexRate - coingeckoRate) / coingeckoRate) * 10000);
 
       const allowed = priceGapBps <= maxGapBps;
       const reason = allowed
         ? `Price gap ${priceGapBps} bps within threshold ${maxGapBps} bps ✓`
-        : `Price gap ${priceGapBps} bps EXCEEDS threshold ${maxGapBps} bps ✗`;
+        : `Price gap ${priceGapBps} bps EXCEEDS threshold ${maxGapBps} bps ✗${badFill ? " (simulated bad fill)" : ""}`;
 
       const guardResult: GuardResult = {
         allowed,
         reason,
         priceGapBps,
-        coingeckoPrice: { tokenA: coingeckoPriceA, tokenB: coingeckoPriceB },
+        coingeckoPrice: data.coingeckoPrice,
         dexQuote: {
-          inputAmount: dexInputAmount.toString(),
+          inputAmount: data.dexQuote.inputAmount,
           outputAmount: dexOutputAmount.toString(),
-          priceImpactPct,
+          priceImpactPct: data.dexQuote.priceImpactPct,
         },
         timestamp: Date.now(),
       };
@@ -271,6 +276,20 @@ export default function VigilDashboard() {
                   <p className="text-xs text-dark-500 mt-1">Lower = stricter guard. 100 bps = 1% tolerance.</p>
                 </div>
 
+                {/* Bad fill toggle */}
+                <label className="flex items-center justify-between bg-dark-800/50 border border-dark-700 rounded-xl px-4 py-3 cursor-pointer hover:border-dark-600">
+                  <span className="text-sm text-dark-300">
+                    Simulate bad fill
+                    <span className="block text-xs text-dark-500">Quote 3% worse than live DEX price (demo of a hostile route)</span>
+                  </span>
+                  <input
+                    type="checkbox"
+                    checked={badFill}
+                    onChange={(e) => setBadFill(e.target.checked)}
+                    className="w-5 h-5 accent-vigil-500"
+                  />
+                </label>
+
                 {/* Run Guard Button */}
                 <button
                   onClick={runGuard}
@@ -328,7 +347,7 @@ export default function VigilDashboard() {
                       <div className="bg-dark-800/50 rounded-xl p-3">
                         <p className="text-dark-500 text-xs mb-1">DEX Quote</p>
                         <p className="font-mono text-dark-50">
-                          {formatNumber(result.dexQuote.outputAmount / 10 ** outputToken.decimals, 4)} {outputToken.symbol}
+                          {formatNumber(Number(result.dexQuote.outputAmount) / 10 ** outputToken.decimals, 4)} {outputToken.symbol}
                         </p>
                       </div>
                       <div className="bg-dark-800/50 rounded-xl p-3">
