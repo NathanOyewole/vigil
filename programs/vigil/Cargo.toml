@@ -1,0 +1,22 @@
+[package]
+name = "vigil"
+version = "0.1.0"
+description = "Vigil: On-chain swap price guard for trading agents"
+edition = "2021"
+
+[lib]
+crate-type = ["cdylib", "lib"]
+name = "vigil"
+
+[features]
+no-entrypoint = []
+no-idl = []
+no-log-ix-name = []
+cpi = []
+export-idl = []
+
+[dependencies]
+anchor-lang = "0.31.0"
+anchor-spl = { version = "0.31.0", features = ["token", "associated-token"] }
+solana-program = "1.18.18"
+thiserror = "1.0"
