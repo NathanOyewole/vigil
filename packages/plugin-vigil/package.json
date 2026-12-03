@@ -26,11 +26,11 @@
   "author": "Nathan Oyewole",
   "license": "MIT",
   "peerDependencies": {
-    "@solana/agent-kit": ">=0.5.0",
+    "solana-agent-kit": "^2.0.10",
     "@solana/web3.js": ">=1.95.0"
   },
   "devDependencies": {
-    "@solana/agent-kit": "workspace:*",
+    "solana-agent-kit": "^2.0.10",
     "@solana/web3.js": "^1.95.0",
     "@types/node": "^22.0.0",
     "typescript": "^5.6.0"
