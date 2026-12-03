@@ -3,7 +3,7 @@ import * as fs from "fs";
 import * as path from "path";
 import { execSync } from "child_process";
 
-const PROGRAM_ID = new PublicKey("VIGIL111111111111111111111111111111111111111");
+const PROGRAM_ID = new PublicKey("Hz16DiixDpNixUNT7Ff7Far24nm1JGLwcXoJ9FcuUCyy");
 const DEVNET_RPC = "https://api.devnet.solana.com";
 
 async function deploy() {

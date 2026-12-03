@@ -2,7 +2,7 @@ use anchor_lang::prelude::*;
 use anchor_spl::token::{self, Token, TokenAccount, Transfer};
 use anchor_spl::associated_token::AssociatedToken;
 
-declare_id!("VIGIL111111111111111111111111111111111111111");
+declare_id!("Hz16DiixDpNixUNT7Ff7Far24nm1JGLwcXoJ9FcuUCyy");
 
 #[program]
 pub mod vigil {

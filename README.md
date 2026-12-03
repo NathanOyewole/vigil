@@ -4,7 +4,7 @@
 
 [![Solana](https://img.shields.io/badge/Solana-Devnet-9945FF?logo=solana)](https://solana.com)
 [![Coingecko](https://img.shields.io/badge/Coingecko-API-FF6B00?logo=coingecko)](https://www.coingecko.com/en/api)
-[![Anchor](https://img.shields.io/badge/Anchor-0.31-000000?logo=rust)](https://www.anchor-lang.com)
+[![Anchor](https://img.shields.io/badge/Anchor-1.2-000000?logo=rust)](https://www.anchor-lang.com)
 [![License](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
 > Built for **Coingecko Long Tail: Trading & Financial Markets** hackathon on Superteam Earn.
@@ -77,7 +77,7 @@ Agent requests swap → Vigil fetches Coingecko price → Compares with DEX quot
 
 - **Bun** ≥ 1.4.4 (preferred) or Node.js ≥ 22
 - **Solana CLI** ≥ 1.18
-- **Anchor** ≥ 0.31
+- **Anchor** ≥ 1.2
 - **Coingecko API Key** (Analyst plan from hackathon access form)
 
 ### Installation
@@ -159,7 +159,7 @@ const agentKit = new AgentKit({ /* config */ });
 // Add Vigil plugin
 agentKit.use(createVigilPlugin({
   coingeckoApiKey: process.env.COINGECKO_API_KEY!,
-  programId: new PublicKey("VIGIL111111111111111111111111111111111111111"),
+  programId: new PublicKey("Hz16DiixDpNixUNT7Ff7Far24nm1JGLwcXoJ9FcuUCyy"),
   rpcUrl: "https://api.devnet.solana.com",
   defaultMaxPriceGapBps: 100, // 1%
 }));
@@ -191,7 +191,7 @@ import { Connection, PublicKey } from "@solana/web3.js";
 
 const vigil = new VigilPlugin({
   coingeckoApiKey: "your_key",
-  programId: new PublicKey("VIGIL111111111111111111111111111111111111111"),
+  programId: new PublicKey("Hz16DiixDpNixUNT7Ff7Far24nm1JGLwcXoJ9FcuUCyy"),
   rpcUrl: "https://api.devnet.solana.com",
   defaultMaxPriceGapBps: 100,
 }, agentKit);
