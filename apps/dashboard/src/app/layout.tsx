@@ -9,6 +9,11 @@ export const metadata: Metadata = {
   title: "Vigil | Swap Price Guard",
   description: "On-chain swap price guard for trading agents using Coingecko data",
   keywords: ["solana", "trading", "guard", "coingecko", "vigil", "defi"],
+  icons: {
+    icon: "/favicon.svg",
+    shortcut: "/favicon.svg",
+    apple: "/favicon.svg",
+  },
 };
 
 export default function RootLayout({
