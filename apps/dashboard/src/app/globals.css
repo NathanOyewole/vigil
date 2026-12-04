@@ -3,27 +3,91 @@
 @tailwind utilities;
 
 @layer base {
-  :root {
-    --background: 0 0% 100%;
-    --foreground: 222.2 84% 4.9%;
-  }
-  .dark {
-    --background: 222.2 84% 4.9%;
-    --foreground: 210 40% 98%;
-  }
-}
-
-@layer base {
   * {
-    @apply border-gray-200 dark:border-gray-800;
+    @apply border-line;
   }
   body {
-    @apply bg-gray-50 text-gray-900 dark:bg-dark-950 dark:text-dark-50 font-sans antialiased;
+    @apply bg-ink text-paper font-mono antialiased;
+  }
+  ::selection {
+    @apply bg-signal text-ink;
   }
 }
 
 @layer utilities {
+  /* Receipt dotted leader between a label and its value */
+  .leader {
+    @apply flex items-baseline gap-2;
+  }
+  .leader > .leader-line {
+    @apply flex-1 border-b border-dotted border-paper-faint translate-y-[-4px];
+  }
   .text-balance {
     text-wrap: balance;
   }
+}
+
+/* Squared range slider — flat track, square thumb */
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 2px;
+  background: #232320;
+  outline: none;
+  border-radius: 0;
+}
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 22px;
+  background: #f5f4f0;
+  border: 1px solid #050505;
+  cursor: pointer;
+  border-radius: 0;
+}
+input[type="range"]::-webkit-slider-thumb:hover {
+  background: #ff4438;
+}
+input[type="range"]::-moz-range-thumb {
+  width: 14px;
+  height: 22px;
+  background: #f5f4f0;
+  border: 1px solid #050505;
+  cursor: pointer;
+  border-radius: 0;
+}
+input[type="range"]::-moz-range-thumb:hover {
+  background: #ff4438;
+}
+
+/* Square checkbox */
+input[type="checkbox"] {
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border: 1px solid #55534e;
+  background: #0d0d0d;
+  cursor: pointer;
+  border-radius: 0;
+  position: relative;
+}
+input[type="checkbox"]:checked {
+  background: #ff4438;
+  border-color: #ff4438;
+}
+input[type="checkbox"]:checked::after {
+  content: "×";
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #050505;
+  font-weight: 700;
+  font-size: 14px;
+}
+
+select {
+  border-radius: 0 !important;
 }
