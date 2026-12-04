@@ -72,11 +72,10 @@ export default function VigilDashboard() {
   const [result, setResult] = useState<GuardResult | null>(null);
   const [loading, setLoading] = useState(false);
   const [history, setHistory] = useState<GuardResult[]>([]);
-  const [rpcUrl, setRpcUrl] = useState(
-    typeof window !== "undefined"
-      ? (process.env.NEXT_PUBLIC_RPC_URL || "https://api.devnet.solana.com")
-      : "https://api.devnet.solana.com"
-  );
+  // All Solana RPC goes through the same-origin server proxy (/api/rpc).
+  // The upstream RPC URL + key live server-side (SOLANA_RPC_URL) and are
+  // never exposed to the browser.
+  const rpcUrl = "/api/rpc";
   const [connection, setConnection] = useState<Connection | null>(null);
   const [badFill, setBadFill] = useState(false);
 
@@ -192,7 +191,7 @@ export default function VigilDashboard() {
               <span className="w-2 h-2 bg-vigil-500 rounded-full animate-pulse" />
               DEVNET
             </span>
-            <span className="font-mono text-xs">{rpcUrl.replace("https://", "")}</span>
+            <span className="font-mono text-xs text-dark-500">RPC proxied server-side</span>
           </div>
         </header>
 
@@ -422,7 +421,7 @@ export default function VigilDashboard() {
                 </li>
                 <li className="flex gap-3">
                   <span className="w-6 h-6 rounded-full bg-vigil-500/20 text-vigil-400 flex items-center justify-center text-xs font-bold flex-shrink-0">3</span>
-                  <span>Gets DEX quote from Jupiter aggregator</span>
+                  <span>Gets live DEX pool price from Coingecko Onchain</span>
                 </li>
                 <li className="flex gap-3">
                   <span className="w-6 h-6 rounded-full bg-vigil-500/20 text-vigil-400 flex items-center justify-center text-xs font-bold flex-shrink-0">4</span>
