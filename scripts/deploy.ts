@@ -4,7 +4,10 @@ import * as path from "path";
 import { execSync } from "child_process";
 
 const PROGRAM_ID = new PublicKey("Hz16DiixDpNixUNT7Ff7Far24nm1JGLwcXoJ9FcuUCyy");
-const DEVNET_RPC = "https://api.devnet.solana.com";
+import * as dotenv from "dotenv";
+dotenv.config();
+
+const DEVNET_RPC = process.env.SOLANA_RPC_URL || "https://api.devnet.solana.com";
 
 async function deploy() {
   console.log("🚀 Deploying Vigil to devnet...\n");

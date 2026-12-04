@@ -72,7 +72,11 @@ export default function VigilDashboard() {
   const [result, setResult] = useState<GuardResult | null>(null);
   const [loading, setLoading] = useState(false);
   const [history, setHistory] = useState<GuardResult[]>([]);
-  const [rpcUrl, setRpcUrl] = useState("https://api.devnet.solana.com");
+  const [rpcUrl, setRpcUrl] = useState(
+    typeof window !== "undefined"
+      ? (process.env.NEXT_PUBLIC_RPC_URL || "https://api.devnet.solana.com")
+      : "https://api.devnet.solana.com"
+  );
   const [connection, setConnection] = useState<Connection | null>(null);
   const [badFill, setBadFill] = useState(false);
 

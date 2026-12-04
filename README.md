@@ -158,9 +158,9 @@ const agentKit = new AgentKit({ /* config */ });
 
 // Add Vigil plugin
 agentKit.use(createVigilPlugin({
-  coingeckoApiKey: process.env.COINGECKO_API_KEY!,
+  coingeckoApiKey: ***,
   programId: new PublicKey("Hz16DiixDpNixUNT7Ff7Far24nm1JGLwcXoJ9FcuUCyy"),
-  rpcUrl: "https://api.devnet.solana.com",
+  rpcUrl: process.env.SOLANA_RPC_URL || "https://api.devnet.solana.com",
   defaultMaxPriceGapBps: 100, // 1%
 }));
 
@@ -192,7 +192,7 @@ import { Connection, PublicKey } from "@solana/web3.js";
 const vigil = new VigilPlugin({
   coingeckoApiKey: "your_key",
   programId: new PublicKey("Hz16DiixDpNixUNT7Ff7Far24nm1JGLwcXoJ9FcuUCyy"),
-  rpcUrl: "https://api.devnet.solana.com",
+  rpcUrl: process.env.SOLANA_RPC_URL || "https://api.devnet.solana.com",
   defaultMaxPriceGapBps: 100,
 }, agentKit);
 
