@@ -7,7 +7,7 @@
 [![Anchor](https://img.shields.io/badge/Anchor-1.2-000000?logo=rust)](https://www.anchor-lang.com)
 [![License](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
-> Built for **Coingecko Long Tail: Trading & Financial Markets** hackathon on Superteam Earn.
+> Built for **Coingecko Long Tail: AI Agents** hackathon on Superteam Earn.
 
 ---
 
@@ -36,7 +36,7 @@ Agent requests swap → Vigil fetches Coingecko price → Compares with DEX quot
 | Feature | Description |
 |---------|-------------|
 | **Real-time Price Validation** | Fetches live prices from Coingecko (21,000+ coins, 51M+ onchain tokens) |
-| **DEX Quote Comparison** | Gets aggregated quotes from Jupiter (Raydium, Orca, Phoenix, etc.) |
+| **DEX Quote Comparison** | Live DEX pool price from Coingecko Onchain (GeckoTerminal data across 2,000+ DEXes) |
 | **Configurable Thresholds** | Set max price gap in basis points (1 bps = 0.01%) |
 | **On-chain Decision Logging** | Every guard decision recorded in a PDA for auditability |
 | **Agent Kit Plugin** | Drop-in `@solana-agent-kit/plugin-vigil` for any trading agent |
@@ -209,27 +209,33 @@ const decision = await vigil.guardSwap(...);
 
 ---
 
-## 📊 Coingecko API Usage
+## 📊 How Coingecko API is used
 
-Vigil uses these Coingecko endpoints:
+Coingecko data is the brain of every guard decision — no third-party oracle sits in between:
 
 | Endpoint | Purpose | Frequency |
 |----------|---------|-----------|
-| `/simple/price` | Real-time USD prices for token pairs | Every guard check |
-| `/coins/markets` | Token metadata (ids, symbols, decimals) | Startup/cache |
+| `/simple/price` (Pro API) | Real-time USD fair value for token pairs | Every guard check |
+| `/onchain/networks/solana/tokens/{mint}/pools` (Coingecko Onchain) | Live DEX pool price (`token_price_usd`) for the actual fill leg | Every guard check |
+
+1. **Fair value leg** — `simple/price` gives the trusted market price for the pair (e.g. SOL, USDC).
+2. **Fill leg** — Coingecko Onchain returns the token's live pool price on Solana DEXes, which is what the agent would actually fill at.
+3. **Decision** — the gap between the two, in basis points, drives ALLOW/BLOCK against the on-chain policy threshold. Every number shown in the dashboard and every on-chain decision record traces back to these two endpoints.
+
+**Attribution**: every screen showing Coingecko data carries "Data by Coingecko API" attribution, per the [attribution guide](https://www.coingecko.com/en/api/attribution).
 
 **Hackathon Access**: Free Analyst plan (500k calls/month, 500 RPM) until Dec 31, 2026. Claim via [access form](https://tally.so/r/nPDVqL).
 
 ---
 
-## ⛓️ Solana Integration
+## ⛓️ How Solana is used
 
 | Component | Implementation |
 |-----------|----------------|
-| **On-chain Program** | Anchor (Rust) - `programs/vigil` |
+| **On-chain Program** | Anchor (Rust) - `programs/vigil`, deployed on devnet |
 | **Policy PDA** | `seeds = ["policy", tokenA, tokenB]` - stores max gap, authority, stats |
 | **Decision PDA** | `seeds = ["decision", policy, checkIndex]` - immutable audit log |
-| **DEX Aggregation** | Jupiter v6 API (`quote-api.jup.ag/v6`) |
+| **DEX Price Leg** | Coingecko Onchain (GeckoTerminal) live Solana pool price |
 | **Wallet** | Solana Agent Kit wallet abstraction |
 | **Network** | Devnet (hackathon) / Mainnet-ready |
 
@@ -275,8 +281,8 @@ The `demo.sh` runs these scenarios:
   - [x] **How Coingecko API is used** (see above)
   - [x] **How Solana is used** (see above)
   - [x] Screenshots/GIFs (capture from dashboard)
-- [x] **Coingecko attribution** on all price displays
-- [x] **Solana integration**: Anchor program, Jupiter, Agent Kit plugin
+- [x] **Coingecko attribution**: "Data by Coingecko API" on dashboard footer and price displays
+- [x] **Solana integration**: Anchor program on devnet, Coingecko Onchain DEX leg, Agent Kit plugin
 
 ---
 
@@ -321,8 +327,8 @@ MIT License - see [LICENSE](LICENSE) for details.
 - **Author**: Nathan Oyewole (@NathanOyewole)
 - **Portfolio**: bola.pxxl.click
 - **Product**: rampart.pxxl.click
-- **Hackathon**: [Superteam Earn Listing](https://superteam.fun/earn/listing/long-tail-trading-and-financial-markets-with-coingecko-data)
+- **Hackathon**: [Long Tail: AI Agents — Superteam Earn](https://superteam.fun/earn/listing/long-tail-ai-agents-with-coingecko-data)
 
 ---
 
-*Built with 🛡️ for the Coingecko Long Tail: Trading & Financial Markets hackathon.*
+*Built with 🛡️ for the Coingecko Long Tail: AI Agents hackathon. Data by Coingecko API.*

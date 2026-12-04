@@ -463,6 +463,15 @@ export default function VigilDashboard() {
                   <span>Analyst plan: 500k calls, 500 RPM</span>
                 </li>
               </ul>
+              <a
+                href="https://www.coingecko.com/en/api"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 mt-4 px-3 py-1.5 rounded-full bg-dark-800/80 border border-dark-700 text-xs text-dark-400 hover:text-vigil-400 hover:border-vigil-500/40 transition-colors"
+              >
+                <span className="w-1.5 h-1.5 rounded-full bg-[#8DC63F]" />
+                Data by Coingecko API
+              </a>
             </div>
 
             {/* Solana Integration */}
@@ -478,7 +487,7 @@ export default function VigilDashboard() {
                 </li>
                 <li className="flex gap-2">
                   <span className="w-1.5 h-1.5 mt-2 rounded-full bg-vigil-500 flex-shrink-0" />
-                  <span>Jupiter v6 for DEX aggregation</span>
+                  <span>Live DEX pool price via Coingecko Onchain (GeckoTerminal)</span>
                 </li>
                 <li className="flex gap-2">
                   <span className="w-1.5 h-1.5 mt-2 rounded-full bg-vigil-500 flex-shrink-0" />
@@ -526,14 +535,18 @@ export default function VigilDashboard() {
 
         {/* Footer */}
         <footer className="border-t border-dark-800 pt-6 text-center text-sm text-dark-500">
-          <p>Vigil — Built for Coingecko Long Tail: Trading & Financial Markets Hackathon</p>
+          <p>Vigil — Built for the Coingecko Long Tail: AI Agents Hackathon</p>
           <p className="mt-1">
             <a href="https://github.com/NathanOyewole/vigil" target="_blank" rel="noopener noreferrer" className="text-vigil-400 hover:underline">
               View on GitHub
             </a>
             {' '}•{' '}
-            <a href="https://superteam.fun/earn/listing/long-tail-trading-and-financial-markets-with-coingecko-data" target="_blank" rel="noopener noreferrer" className="text-vigil-400 hover:underline">
+            <a href="https://superteam.fun/earn/listing/long-tail-ai-agents-with-coingecko-data" target="_blank" rel="noopener noreferrer" className="text-vigil-400 hover:underline">
               Hackathon Track
+            </a>
+            {' '}•{' '}
+            <a href="https://www.coingecko.com/en/api" target="_blank" rel="noopener noreferrer" className="text-vigil-400 hover:underline">
+              Data by Coingecko API
             </a>
           </p>
         </footer>
